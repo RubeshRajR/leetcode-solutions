@@ -1,18 +1,18 @@
 class Solution {
 public:
     int maxFreqSum(string s) {
-        int freqv[26]={0};
-        int freqc[26]={0};
+        int maxc=0,maxv=0;
+        int freq[26]={0};
         for(char ch:s){
+            int index=ch-'a';
+            freq[index]++;
             if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'){
-                freqv[ch-'a']++;
+                maxv=max(maxv,freq[index]);
             }
             else{
-                freqc[ch-'a']++;
+                maxc=max(maxc,freq[index]);
             }
         }
-        sort(freqv,freqv+26);
-        sort(freqc,freqc+26);
-        return freqv[25]+freqc[25];
+        return maxv+maxc;
     }
 };

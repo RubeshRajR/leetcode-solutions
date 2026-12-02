@@ -3,19 +3,14 @@ class Solution {
     public int vowelStrings(String[] words, int left, int right) {
         int count = 0;
 
-        for(int i = left; i <= right; i++) {
+        for (int i = left; i <= right; i++) {
             String s = words[i];
 
-            if((s.charAt(0)=='a' || s.charAt(0)=='e' ||
-                s.charAt(0)=='i' || s.charAt(0)=='o' ||
-                s.charAt(0)=='u') &&
+            char a = s.charAt(0);
+            char b = s.charAt(s.length() - 1);
 
-               (s.charAt(s.length()-1)=='a' ||
-                s.charAt(s.length()-1)=='e' ||
-                s.charAt(s.length()-1)=='i' ||
-                s.charAt(s.length()-1)=='o' ||
-                s.charAt(s.length()-1)=='u')) {
-
+            if ("aeiou".indexOf(a) != -1 &&
+                "aeiou".indexOf(b) != -1) {
                 count++;
             }
         }

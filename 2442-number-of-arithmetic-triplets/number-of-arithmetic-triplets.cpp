@@ -14,3 +14,21 @@ public:
         return count;
     }
 };
+
+
+
+
+// First equation:
+// \[
+// nums[j] = nums[i] + diff
+// \]
+
+// Second equation:
+// \[
+// nums[k] = nums[j] + diff
+// \]
+
+// Substitute the first equation into the second:
+// \[
+// nums[k] = nums[i] + 2 \times diff
+// \]

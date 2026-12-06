@@ -15,3 +15,13 @@ public:
         return ans;
     }
 };
+
+// But how do we get 180 and 165?
+
+// We only received "Mary" and "John".
+
+// We don't have their original indices!
+
+// We could search for their original positions, but the direct comparator doesn't provide them.
+
+// Another important issue: sort() rearranges names internally. So their current positions may not be their original positions.

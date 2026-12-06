@@ -1,14 +1,16 @@
 class Solution {
 public:
     vector<string> sortPeople(vector<string>& names, vector<int>& heights) {
-        vector<pair<int,string>>p;
+        vector<int>idx;
         for(int i=0;i<heights.size();i++){
-            p.push_back({heights[i],names[i]});
+            idx.push_back(i);
         }
-        sort(p.begin(),p.end(),greater());
+        sort(idx.begin(),idx.end(),[&](int a,int b){
+            return heights[a]>heights[b];
+        });
         vector<string>ans;
-        for(auto v:p){
-            ans.push_back(v.second);
+        for(int i=0;i<idx.size();i++){
+            ans.push_back(names[idx[i]]);
         }
         return ans;
     }

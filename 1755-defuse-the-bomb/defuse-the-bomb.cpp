@@ -15,16 +15,9 @@ public:
             for(int i = 0; i < n; i++) {
 
                 int sum = 0;
-                int z = 0;
 
                 for(int j = i+1; j <= i+k; j++) {
-
-                    if(j >= n) {
-                        sum += code[z++];
-                    }
-                    else {
-                        sum += code[j];
-                    }
+                    sum += code[j % n];
                 }
 
                 ans[i] = sum;
@@ -36,16 +29,9 @@ public:
             for(int i = 0; i < n; i++) {
 
                 int sum = 0;
-                int z = n-1;
 
                 for(int j = i-1; j >= i+k; j--) {
-
-                    if(j < 0) {
-                        sum += code[z--];
-                    }
-                    else {
-                        sum += code[j];
-                    }
+                    sum += code[(j % n + n) % n];
                 }
 
                 ans[i] = sum;

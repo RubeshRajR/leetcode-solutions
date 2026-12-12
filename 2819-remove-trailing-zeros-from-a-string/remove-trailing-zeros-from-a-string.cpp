@@ -1,14 +1,12 @@
 class Solution {
 public:
     string removeTrailingZeros(string num) {
-        int count=0;
-        for(int i=num.size()-1;i>=0;i--){
-            if(num[i]!='0'){
-                break;
-            }
-            count++;
+        int i = num.size()-1;
+
+        while(i >= 0 && num[i] == '0') {
+            i--;
         }
-        string ans=num.substr(0,num.size()-count);
-        return ans;
+
+        return num.substr(0, i+1);
     }
 };

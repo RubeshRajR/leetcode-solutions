@@ -4,8 +4,8 @@ public:
         int count=0;
         for(int i=0;i<nums.size();i++){
             int sum=nums[i];
-            for(int j=i+1;j<nums.size();j++){
-                if(nums[i]+nums[j]<target){
+            for(int j=0;j<nums.size();j++){
+                if(i<j&&nums[i]+nums[j]<target){
                     count++;
                 }
             }

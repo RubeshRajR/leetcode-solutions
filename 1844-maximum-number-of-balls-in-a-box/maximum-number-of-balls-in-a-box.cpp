@@ -2,34 +2,26 @@
 class Solution {
 public:
     int countBalls(int lowLimit, int highLimit) {
-        int n = highLimit - lowLimit + 1;
 
-        unordered_map<int,int> mp;
+        int freq[46] = {0};
 
-        int i = lowLimit;
+        for(int i = lowLimit; i <= highLimit; i++) {
 
-        while(n > 0) {
             int sum = 0;
             int temp = i;
 
             while(temp > 0) {
                 sum += temp % 10;
-                temp = temp / 10;
+                temp /= 10;
             }
 
-            i++;
-            mp[sum]++;
-            n--;
+            freq[sum]++;
         }
 
         int maxi = 0;
-        int ans = 0;
 
-        for(auto p : mp) {
-            if(p.second > maxi) {
-                maxi = p.second;
-                ans = p.first;
-            }
+        for(int i = 0; i < 46; i++) {
+            maxi = max(maxi, freq[i]);
         }
 
         return maxi;

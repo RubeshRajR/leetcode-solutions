@@ -16,13 +16,7 @@ public:
             slow = slow->next;
             fast = fast->next->next;
         }
-
-        ListNode* second = slow;
-
         prev->next = slow->next;
-
-        delete second;
-
         return head;
     }
 };

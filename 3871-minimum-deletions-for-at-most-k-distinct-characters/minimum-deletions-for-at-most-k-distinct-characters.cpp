@@ -1,24 +1,49 @@
+
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        map<char,int>mp;
-        for(char ch:s){
-            mp[ch]++;
+
+        int freq[26] = {0};
+
+        // Step 1: Count character frequencies
+        for(char ch : s) {
+            freq[ch - 'a']++;
         }
-        int distinct=mp.size();
-        if(distinct<=k){
+
+        // Step 2: Count distinct characters
+        int distinct = 0;
+
+        for(int i = 0; i < 26; i++) {
+            if(freq[i] > 0) {
+                distinct++;
+            }
+        }
+
+        // Step 3: No deletion needed
+        if(distinct <= k) {
             return 0;
         }
-        vector<int>freq;
-        for(auto p:mp){
-            freq.push_back(p.second);
+
+        // Step 4: Remove characters with minimum frequency
+        int ans = 0;
+
+        while(distinct > k) {
+
+            int mini = INT_MAX;
+            int index = -1;
+
+            for(int i = 0; i < 26; i++) {
+                if(freq[i] > 0 && freq[i] < mini) {
+                    mini = freq[i];
+                    index = i;
+                }
+            }
+
+            ans += mini;
+            freq[index] = 0;
+            distinct--;
         }
-        sort(freq.begin(),freq.end());
-        int remove=distinct-k;
-        int  ans=0;
-        for(int i=0;i<remove;i++){
-            ans+=freq[i];
-        }
+
         return ans;
     }
 };
